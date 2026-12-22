@@ -3,9 +3,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 110px;
-  width: 100%;
-  max-width: 1150px;
+  gap: 50px;
+  width: 80%;
+  max-width: 1050px;
 }
 
 /* white profile card, intended to not disappear, since no sidebar */
@@ -101,52 +101,63 @@ it fades out on smaller width screens, code in mobile section */
    Sections on the right
 ==================================== */
 
-/* Right-side container holding the 4 tiles */
 .sections {
   display: flex;
   flex-direction: column;
-  gap: 26px; /* Spacing between bars */
+  gap: 26px;
   width: 100%;
-  max-width: 350px;
-  background: transparent;
-  padding: 0;
-  box-shadow: none; 
+  max-width: 270px;
+  min-height: 67vh;
 }
 
-/* Base style for transparent rectangular tiles */
 .section-tile {
-  width: 85%; /* leaves room for left/right disco */
-  padding: 28px 24px;
-  background: rgba(129, 66, 95, 0.4); /* transparent glass look */
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 12px 28px;
+  padding: 24px;
+  background: rgba(129, 66, 95, 0.4);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(129, 66, 95, 0.4);
+  border: 1px solid rgba(245, 248, 247, 0.2);
   border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
   transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.section-tile:hover {
+  transform: translateY(-3px);
+  background: rgba(129, 66, 95, 0.7);
 }
 
 .section-tile a,
 .section-tile a:visited {
-    color: rgba(245, 248, 247, 0.60);;
-    font-size: 1.1rem;       /* Larger text size (default is ~0.95rem–1rem) */
-    font-weight: 200;        /* Slightly bolder weight */
-    letter-spacing: 0.5px;   /* Adds a clean, modern look */
-    display: block;          /* Makes the entire area clickable */
-  }
-
-.section-tile:hover {
-  transform: translateY(-3px);
-  background: rgba(245, 248, 247, 0.6);
+  color: #f5f8f7;
+  font-size: 1.05rem;
+  text-decoration: none;
 }
 
-/* Alternating Alignment */
-.tile-left {
-  align-self: flex-start; /* pushes tile to the left edge*/
-  text-align: center;
+.section-tile a:hover {
+  color: #79a495;
 }
 
-.tile-right {
-  align-self: flex-end; /* pushes tile to the right edge*/
+.section-tile a:hover,
+.section-tile a:focus-visible {
+  text-decoration: underline;
+}
+
+.section-tile .title {
+  flex-basis: 100%;
   text-align: center;
+  font-size: 1.6rem;
+}
+
+/* makes the whole musings tile clickable */
+.stretched::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
